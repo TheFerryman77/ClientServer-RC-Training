@@ -1,0 +1,119 @@
+<?xml version="1.0"?>
+<!DOCTYPE project> 
+<project name="Server" default="release">
+
+	
+	<!-- ================================== -->
+		
+	<property name="src1.dir" location="${basedir}/src/server" />
+	<property name="src2.dir" location="${basedir}/src/common" />
+	
+	<property name="build.dir" location="${basedir}/build" />
+	<property name="dist.dir" location="${basedir}/dist" />
+	<property name="release.dir" location="${basedir}/release" />
+	<property name="lib.dir" location="${basedir}/lib" />
+	
+	<property name="jar.main.class" value="server.main.MainServer" />
+	
+	<property name="jar.name" value="server" />
+	 
+	<property name="version" value="1.0" />
+	 
+	<tstamp>
+		<format property="timestamp" pattern="yyyy-MM-dd HH.mm.ss" locale="en,US"/>
+	</tstamp>
+	
+	
+	<!-- ================================== -->
+		
+	<path id="class.path">
+		<fileset dir="${lib.dir}" includes="**/*.jar" />
+		<fileset dir="${lib.dir}" includes="**/*.class" />
+	</path>
+		
+	
+	<!-- ================================== -->
+		
+	<target name="-compile" description="compile the sources">
+	
+		<mkdir dir="${build.dir}" />
+			
+		<javac includeantruntime="false" destdir="${build.dir}">
+		    <src path="${src1.dir}"/>
+		    <src path="${src2.dir}"/>
+		    <classpath refid="class.path" />
+		</javac>
+		
+	</target>
+
+	
+	<!-- ================================== -->
+		
+	<target name="-jar" depends="-compile" description="generate the distribution">
+	        
+		<buildnumber file="server.build.number"/>
+				
+		<property name="release.nr" value="${version}.${build.number}"/>
+		
+		<mkdir dir="${dist.dir}" />
+	 
+	    <jar destfile="${dist.dir}/${jar.name}-${release.nr}.jar" basedir="${build.dir}">
+	    	
+	    	<zipgroupfileset dir="${lib.dir}" includes="**/*.jar" />
+	    		    		    	
+	    	<manifest>
+	    		<attribute name="Main-Class" value="${jar.main.class}" />
+	   		</manifest>
+	    
+	    </jar>
+	
+		<delete dir="${build.dir}" />
+		
+	</target>
+
+
+	<!-- ================================== -->
+
+	<target name="release" depends="-jar" description="generate the distribution">
+
+		<mkdir dir="${release.dir}" />
+			
+		<copy todir="${dist.dir}" >  
+			<fileset id="add" dir="${basedir}" >
+				<include name="certs/**"/>
+				<include name="etc/**"/>
+				<include name="keystore/**"/>
+				<include name="properties/**"/>
+				<include name="**/server.sh"/>
+				<include name="**/server.bat"/>
+			</fileset>
+		</copy>
+			
+		<replace file="${dist.dir}/server.bat" token="{jar}" value="${jar.name}-${release.nr}.jar"/>
+	  	<replace file="${dist.dir}/server.sh" token="{jar}" value="${jar.name}-${release.nr}.jar"/>
+	    
+		<zip destfile="${release.dir}/${jar.name}-${release.nr}.zip">
+			<zipfileset dir="${dist.dir}" >
+			    <include name="**/*" />
+			</zipfileset>
+		</zip>
+		
+		<delete dir="${dist.dir}" />
+		
+	</target>
+	
+	
+	<!-- ================================== -->
+		
+	<target name="clean" description="clean up">
+		
+		<delete file="${basedir}\server.build.number" />
+		<delete dir="${release.dir}" />
+	
+	</target>
+
+	
+	<!-- ================================== -->
+
+</project>
+
