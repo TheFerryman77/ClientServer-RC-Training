@@ -1,11 +1,13 @@
 package server.server;
 
 import java.io.IOException;
+import java.lang.reflect.InvocationTargetException;
 import java.net.ServerSocket;
 import java.util.ArrayList;
 import java.util.List;
 
 import common.thread.BaseContiniousThread;
+import server.handler.IRequestHandler;
 
 public class ServerListener extends BaseContiniousThread implements IServerListener, IClientConnectionController {
 	
@@ -16,13 +18,15 @@ public class ServerListener extends BaseContiniousThread implements IServerListe
 	private final List<IClientConnection> clientConnections = new ArrayList<IClientConnection>(); 
 
 	private boolean started = false;
+	
+	private Class<? extends IRequestHandler> requestHandlerClass;
 
 	// ==========================================================================================
 
-	public ServerListener(ServerSocket serverSocket) {
+	public ServerListener(ServerSocket serverSocket, Class<? extends IRequestHandler> requestHandlerClass) {
 		super();
 		this.serverSocket = serverSocket;
-		
+		this.requestHandlerClass = requestHandlerClass;
 	}
 
 
@@ -49,13 +53,16 @@ public class ServerListener extends BaseContiniousThread implements IServerListe
 			
 			while(isRunning()) {
 				
-				cc = new ClientConnection(serverSocket.accept(), this);
+				cc = new ClientConnection(serverSocket.accept(), this, this.requestHandlerClass.getDeclaredConstructor().newInstance());
+				
 				this.addClientConnection(cc);
 				cc.start();
 			}
 			
+		} catch (InstantiationException | IllegalAccessException | IllegalArgumentException
+			| InvocationTargetException | NoSuchMethodException | SecurityException e) {
+				e.printStackTrace();
 		} catch (IOException e) {
-			/* TODO */
 			// e.printStackTrace();
 		}
 	}

@@ -7,6 +7,7 @@ import java.util.Optional;
 import common.client.Client;
 import common.client.IClientController;
 import common.thread.BaseContiniousThread;
+import server.handler.IRequestHandler;
 
 public class ClientConnection extends BaseContiniousThread implements IClientConnection, IClientController  {
 
@@ -17,17 +18,13 @@ public class ClientConnection extends BaseContiniousThread implements IClientCon
 	
 	private Optional<IClientConnectionController> controller = Optional.ofNullable(null);
 
-	private Optional<IClientConnectioDataHandler> clientDataHandler = Optional.ofNullable(null);
+	private Optional<IRequestHandler> clientDataHandler = Optional.ofNullable(null);
 
 	
 	// ==========================================================================================
 	
-	public ClientConnection(Socket clientSocket, IClientConnectionController controller) {
-		this(clientSocket, controller, new ClientConnectioDataHandler());
-	}
 	
-	
-	public ClientConnection(Socket clientSocket, IClientConnectionController controller, IClientConnectioDataHandler clientDataHandler) {
+	public ClientConnection(Socket clientSocket, IClientConnectionController controller, IRequestHandler clientDataHandler) {
 		
 		super();
 		

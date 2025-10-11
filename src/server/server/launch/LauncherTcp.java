@@ -2,29 +2,30 @@ package server.launch;
 
 import java.util.Scanner;
 
-import server.config.FileProperties;
 import common.socket.ServerSocketFactory;
+import server.config.FileProperties;
 import server.config.SystemProperties;
+import server.handler.TcpRequestHandler;
 import server.server.ServerListener;
 
 /**
- * Starts a http server
+ * Starts a https server
  */
 public class LauncherTcp {
 
 	public static void start() {
 
-		
 		SystemProperties.setSystemProperties();
 		
 		String ip = FileProperties.getInctance().getProperty("listener.ip");
 		int port =FileProperties.getInctance().getPropertyAsInt("listener.port");
 		
 		ServerListener sl = null;
+	
 		
 		try {
 		
-			sl = new ServerListener(ServerSocketFactory.createServerSocket(ip, port));
+			sl = new ServerListener(ServerSocketFactory.createServerSocket(ip, port), TcpRequestHandler.class);
 			sl.start();
 			
 			try (Scanner scanner = new Scanner(System.in)) {

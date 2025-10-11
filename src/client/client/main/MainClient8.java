@@ -5,7 +5,7 @@ import client.launch.*;
 public class MainClient8 {
 
 	public static void main(String[] args) {
-		LauchnerExcercise8.start(); 
+		LauchnerExcercise_08.start(); 
 	}
 
 }

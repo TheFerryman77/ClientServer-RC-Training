@@ -12,7 +12,7 @@ public class MainClient2 {
 		System.setProperty("app.https.proxyPort", "8080");
 
 		
-		LauchnerExcercise2.start(); 
+		LauchnerExcercise_02.start(); 
 	}
 
 }
