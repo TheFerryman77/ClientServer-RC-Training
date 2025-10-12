@@ -2,10 +2,9 @@ package server.launch;
 
 import java.util.Scanner;
 
-import server.config.FileProperties;
 import common.socket.ServerSocketFactory;
+import server.config.FileProperties;
 import server.config.SystemProperties;
-import server.handler.HttpRequestHandler;
 import server.handler.TcpRequestHandler;
 import server.server.ServerListener;
 

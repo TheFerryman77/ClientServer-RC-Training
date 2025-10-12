@@ -25,7 +25,8 @@ public class ClientSocketFactory {
 	// ==========================================================================================
 	
 	public static Socket createSocket(String host, int port) throws UnknownHostException, IOException {
-		return new Socket(InetAddress.getByName(host), port);
+		Socket s = new Socket(InetAddress.getByName(host), port); 
+		return s;
 	} 
 	
 	
@@ -42,7 +43,8 @@ public class ClientSocketFactory {
 
 	public static SSLSocket createSslSocket(String host, int port) throws UnknownHostException, IOException {
 		SSLSocketFactory sslsocketfactory = (SSLSocketFactory) SSLSocketFactory.getDefault();
-		return (SSLSocket) sslsocketfactory.createSocket(host, port);
+		SSLSocket s = (SSLSocket) sslsocketfactory.createSocket(host, port);
+		return s;
 	} 
 	
 
@@ -57,6 +59,7 @@ public class ClientSocketFactory {
 		s.connect(hostAddress);
 			
 		SSLSocketFactory sslsocketfactory = (SSLSocketFactory) SSLSocketFactory.getDefault();
+		
 		return (SSLSocket) sslsocketfactory.createSocket(s, hostAddress.getHostName(), hostAddress.getPort(), true);
 	} 
 

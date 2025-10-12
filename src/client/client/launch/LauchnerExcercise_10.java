@@ -36,7 +36,20 @@ public class LauchnerExcercise_10 {
 			System.out.println("----------------------------");
 				
 			response.ifPresent(r -> { System.out.println(r); });
+			
+			
+			System.out.println("----------------------------");
+			System.out.println("----------------------------");
+			
+			
+			System.out.println(request);
+			
+			response = c.sendRequest(request);
 				
+			System.out.println("----------------------------");
+				
+			response.ifPresent(r -> { System.out.println(r); });
+			
 			System.out.println("========== Client stopped ==========");
 				
 			c.stop();

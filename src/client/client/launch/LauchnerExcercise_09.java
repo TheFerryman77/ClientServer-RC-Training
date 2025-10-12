@@ -28,7 +28,7 @@ public class LauchnerExcercise_09 {
 		
 			System.out.println("========== Client started ==========");
 				
-			String request= "ping" +"\r\n";	
+			String request= "ping";	
 			System.out.println(request);
 			
 			Optional<String> response = c.sendRequest(request);
@@ -36,7 +36,17 @@ public class LauchnerExcercise_09 {
 			System.out.println("----------------------------");
 				
 			response.ifPresent(r -> { System.out.println(r); });
+			
+			System.out.println("----------------------------");
+			
+			System.out.println(request);
+			
+			response = c.sendRequest(request);
 				
+			System.out.println("----------------------------");
+				
+			response.ifPresent(r -> { System.out.println(r); });
+			
 			System.out.println("========== Client stopped ==========");
 				
 			c.stop();
